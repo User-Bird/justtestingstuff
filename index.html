@@ -1,32 +1,325 @@
 <!doctype html>
-<html class="no-js" lang="">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
+  <title>Marketplace</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
+    * {
+      box-sizing: border-box;
+    }
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #f7f8fa;
+      color: #14181f;
+    }
 
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: #ffffff;
+      border-bottom: 1px solid #e4e6ea;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: #0d9488;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #14181f;
+      border-color: #d6d9de;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    .hero {
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: #5b616e;
+      margin: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid #e4e6ea;
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: #5b616e;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .stat-delta {
+      font-size: 0.8rem;
+      color: #0d9488;
+      margin-top: 0.25rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-head a {
+      font-size: 0.85rem;
+      color: #0d9488;
+      text-decoration: none;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+    }
+
+    .category-card {
+      background: #ffffff;
+      border: 1px solid #e4e6ea;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .category-card .emoji {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .listings {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .listing-card {
+      background: #ffffff;
+      border: 1px solid #e4e6ea;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .listing-thumb {
+      height: 110px;
+      background: #eef1f3;
+    }
+
+    .listing-body {
+      padding: 0.85rem 1rem;
+    }
+
+    .listing-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin: 0 0 0.3rem;
+    }
+
+    .listing-price {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0d9488;
+    }
+
+    .cta-banner {
+      background: #14181f;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cta-banner h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: #b7bcc4;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- Add your site or application content here -->
-<p>Hello world! This is HTML5 Boilerplate.</p>
-<script src="js/app.js"></script>
+<header>
+  <div class="logo">market<span>place</span></div>
+  <div class="nav-actions">
+    <button class="btn btn-secondary">Log in</button>
+    <button class="btn btn-primary">Sign up</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <h1>Buy and sell, all in one place</h1>
+    <p>Browse what's trending right now, or start selling in minutes.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Active listings</div>
+      <div class="stat-value">48,210</div>
+      <div class="stat-delta">+3.2% this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sellers online</div>
+      <div class="stat-value">6,840</div>
+      <div class="stat-delta">+1.1% this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Orders today</div>
+      <div class="stat-value">1,392</div>
+      <div class="stat-delta">+8.4% this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg. rating</div>
+      <div class="stat-value">4.8</div>
+      <div class="stat-delta">from 12,400 reviews</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Browse categories</h2>
+    </div>
+    <div class="categories">
+      <div class="category-card"><span class="emoji">👕</span>Apparel</div>
+      <div class="category-card"><span class="emoji">🏠</span>Home</div>
+      <div class="category-card"><span class="emoji">📱</span>Electronics</div>
+      <div class="category-card"><span class="emoji">🎨</span>Art</div>
+      <div class="category-card"><span class="emoji">🚲</span>Outdoor</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Trending this week</h2>
+      <a href="#">View all</a>
+    </div>
+    <div class="listings">
+      <div class="listing-card">
+        <div class="listing-thumb"></div>
+        <div class="listing-body">
+          <p class="listing-title">Ceramic table lamp</p>
+          <p class="listing-price">$42</p>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-thumb"></div>
+        <div class="listing-body">
+          <p class="listing-title">Vintage denim jacket</p>
+          <p class="listing-price">$68</p>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-thumb"></div>
+        <div class="listing-body">
+          <p class="listing-title">Wireless earbuds</p>
+          <p class="listing-price">$89</p>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-thumb"></div>
+        <div class="listing-body">
+          <p class="listing-title">Hand-thrown mug set</p>
+          <p class="listing-price">$36</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <div>
+      <h3>Start selling today</h3>
+      <p>List your first item in under five minutes.</p>
+    </div>
+    <button class="btn btn-primary">Become a seller</button>
+  </div>
+
+</main>
 
 </body>
 
